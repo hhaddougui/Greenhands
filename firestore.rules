@@ -1,0 +1,159 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Security Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOrgOwner(ownerUid) {
+      return isSignedIn() && request.auth.uid == ownerUid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidStringList(items, maxSize) {
+      return items is list &&
+             items.size() <= maxSize &&
+             (items.size() == 0 || items[0] is string);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidOrganization(data, ownerUid) {
+      return data.ownerUid is string &&
+             data.ownerUid == ownerUid &&
+             data.ownerUid == request.auth.uid &&
+             data.orgName is string &&
+             data.orgName.size() >= 1 &&
+             data.orgName.size() <= 80 &&
+             (!('coordinatorWhatsApp' in data) || (data.coordinatorWhatsApp is string && data.coordinatorWhatsApp.size() <= 30)) &&
+             (!('whatsappGroupName' in data) || (data.whatsappGroupName is string && data.whatsappGroupName.size() <= 80));
+    }
+
+    function isValidVolunteer(data, ownerUid) {
+      return data.ownerUid is string &&
+             data.ownerUid == ownerUid &&
+             data.ownerUid == request.auth.uid &&
+             data.firstName is string &&
+             data.firstName.size() >= 1 &&
+             data.firstName.size() <= 60 &&
+             data.phoneNumber is string &&
+             data.phoneNumber.size() >= 5 &&
+             data.phoneNumber.size() <= 30 &&
+             isValidStringList(data.availabilityDays, 7) &&
+             isValidStringList(data.availabilityTimes, 3) &&
+             (data.availabilityDays.size() > 0 || data.availabilityTimes.size() > 0) &&
+             isValidStringList(data.skills, 12) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+             data.status is string &&
+             data.status in ['PENDING', 'REVIEWED', 'ADDED_TO_GROUP'] &&
+             data.whatsappShared is bool;
+    }
+
+    // --- Action Helpers for Volunteer Updates ---
+    function isShareToWhatsAppAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['whatsappShared', 'updatedAt']);
+    }
+
+    function isStatusUpdateAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+    }
+
+    function isNotesUpdateAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt']);
+    }
+
+    // --- Organizations Collection ---
+    match /organizations/{ownerUid} {
+      allow get: if isOrgOwner(ownerUid) && isValidId(ownerUid);
+      allow list: if false;
+
+      allow create: if isOrgOwner(ownerUid) &&
+                       isValidId(ownerUid) &&
+                       incoming().keys().hasAll(['ownerUid', 'orgName', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['ownerUid', 'orgName', 'coordinatorWhatsApp', 'whatsappGroupName', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidOrganization(incoming(), ownerUid);
+
+      allow update: if isOrgOwner(ownerUid) &&
+                       isValidId(ownerUid) &&
+                       isValidOrganization(incoming(), ownerUid) &&
+                       incoming().ownerUid == existing().ownerUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['orgName', 'coordinatorWhatsApp', 'whatsappGroupName', 'updatedAt']);
+
+      allow delete: if isOrgOwner(ownerUid) && isValidId(ownerUid);
+
+      // --- Volunteer Submissions Subcollection ---
+      match /volunteers/{volunteerId} {
+        allow get: if isOrgOwner(ownerUid) && isValidId(volunteerId);
+        allow list: if isOrgOwner(ownerUid);
+
+        allow create: if isOrgOwner(ownerUid) &&
+                         isValidId(volunteerId) &&
+                         incoming().keys().hasAll([
+                           'ownerUid',
+                           'firstName',
+                           'phoneNumber',
+                           'availabilityDays',
+                           'availabilityTimes',
+                           'skills',
+                           'status',
+                           'whatsappShared',
+                           'createdAt',
+                           'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'ownerUid',
+                           'firstName',
+                           'phoneNumber',
+                           'availabilityDays',
+                           'availabilityTimes',
+                           'skills',
+                           'notes',
+                           'status',
+                           'whatsappShared',
+                           'createdAt',
+                           'updatedAt'
+                         ]) &&
+                         incoming().status == 'PENDING' &&
+                         incoming().whatsappShared == false &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidVolunteer(incoming(), ownerUid);
+
+        allow update: if isOrgOwner(ownerUid) &&
+                         isValidId(volunteerId) &&
+                         isValidVolunteer(incoming(), ownerUid) &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         (isShareToWhatsAppAction() || isStatusUpdateAction() || isNotesUpdateAction());
+
+        allow delete: if isOrgOwner(ownerUid) && isValidId(volunteerId);
+      }
+    }
+  }
+}

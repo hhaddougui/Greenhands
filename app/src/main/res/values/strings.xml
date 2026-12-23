@@ -1,0 +1,131 @@
+<resources>
+    <string name="app_name">GreenHands</string>
+
+    <!-- Navigation -->
+    <string name="nav_kiosk">Sign Up</string>
+    <string name="nav_coordinator">Coordinator</string>
+
+    <!-- Auth -->
+    <string name="auth_badge">Community Volunteer Kiosk</string>
+    <string name="auth_title">Grow good together.</string>
+    <string name="auth_subtitle">Sign in once with your organization Google account to launch the volunteer signup kiosk and sync submissions safely.</string>
+    <string name="auth_cta">Sign in with Google</string>
+    <string name="auth_privacy_note">Volunteers sign up freely on the kiosk without needing an account. Only your PIN-protected Coordinator tab shows submissions.</string>
+    <string name="auth_error_generic">Could not sign in right now. Please try again.</string>
+
+    <!-- Kiosk Signup -->
+    <string name="kiosk_eyebrow">VOLUNTEER SIGNUP</string>
+    <string name="kiosk_hero_title">Join our community</string>
+    <string name="kiosk_hero_subtitle">Takes less than a minute. Share your first name, phone, and when you can pitch in.</string>
+    <string name="kiosk_section_basics">About You</string>
+    <string name="kiosk_first_name_label">First name</string>
+    <string name="kiosk_first_name_placeholder">e.g. Amira</string>
+    <string name="kiosk_phone_label">WhatsApp phone number</string>
+    <string name="kiosk_phone_placeholder">+1 555 234 5678</string>
+    <string name="kiosk_phone_helper">Include country code so our coordinator can add you to the group</string>
+    <string name="kiosk_section_availability">When are you available?</string>
+    <string name="kiosk_preset_weekdays">Weekdays</string>
+    <string name="kiosk_preset_weekends">Weekends</string>
+    <string name="kiosk_days_label">Days</string>
+    <string name="kiosk_times_label">Time of day</string>
+    <string name="kiosk_section_skills">Skills &amp; interests (optional)</string>
+    <string name="kiosk_notes_label">Anything else to share? (optional)</string>
+    <string name="kiosk_notes_placeholder">Preferred tasks, allergies, or questions...</string>
+    <string name="kiosk_submit_button">Submit signup</string>
+    <string name="kiosk_submitting">Saving signup…</string>
+
+    <!-- Validation -->
+    <string name="error_first_name_required">Please enter your first name</string>
+    <string name="error_phone_invalid">Enter a valid phone number (at least 7 digits)</string>
+    <string name="error_availability_required">Pick at least one day or time slot</string>
+    <string name="error_submit_failed">Could not save your signup. Please check your connection and try again.</string>
+
+    <!-- Confirmation -->
+    <string name="confirm_badge">You\'re on the list!</string>
+    <string name="confirm_title">Thank you, %1$s</string>
+    <string name="confirm_subtitle">Your details are saved for our coordinator. Tap below to send them on WhatsApp so we can add you to %2$s.</string>
+    <string name="confirm_default_group">the volunteer WhatsApp group</string>
+    <string name="confirm_share_whatsapp">Share details to WhatsApp</string>
+    <string name="confirm_shared_badge">Sent to WhatsApp</string>
+    <string name="confirm_next_volunteer">Register next volunteer</string>
+    <string name="confirm_summary_phone">Phone</string>
+    <string name="confirm_summary_availability">Availability</string>
+    <string name="confirm_summary_skills">Skills</string>
+    <string name="confirm_summary_notes">Note</string>
+
+    <!-- Coordinator PIN Gate -->
+    <string name="pin_create_title">Protect Coordinator View</string>
+    <string name="pin_create_subtitle">Create a 4-digit PIN so walk-up volunteers cannot view submissions or phone numbers.</string>
+    <string name="pin_confirm_title">Confirm your PIN</string>
+    <string name="pin_confirm_subtitle">Re-enter the 4-digit PIN to finish locking the Coordinator tab.</string>
+    <string name="pin_unlock_title">Coordinator Access</string>
+    <string name="pin_unlock_subtitle">Enter your 4-digit PIN to review volunteer submissions.</string>
+    <string name="pin_mismatch_error">PINs did not match. Try again.</string>
+    <string name="pin_wrong_error">Incorrect PIN. Please try again.</string>
+    <string name="pin_forgot_action">Forgot PIN? Verify with Google</string>
+    <string name="pin_reset_success">Verified! Please create a new 4-digit PIN.</string>
+    <string name="pin_change_title">Change Coordinator PIN</string>
+
+    <!-- Coordinator Dashboard -->
+    <string name="coord_title">Coordinator</string>
+    <string name="coord_stat_total">Total</string>
+    <string name="coord_stat_pending">Pending</string>
+    <string name="coord_stat_added">Added</string>
+    <string name="coord_search_placeholder">Search first name, phone, or skill</string>
+    <string name="coord_filter_all">All</string>
+    <string name="coord_filter_pending">Pending</string>
+    <string name="coord_filter_reviewed">Reviewed</string>
+    <string name="coord_filter_added">Added</string>
+    <string name="coord_empty_title">No volunteers yet</string>
+    <string name="coord_empty_subtitle">New signups from the kiosk will appear here instantly, ready to review and add to your WhatsApp group.</string>
+    <string name="coord_empty_filtered_title">No matches found</string>
+    <string name="coord_empty_filtered_subtitle">Try clearing your search or choosing another status filter.</string>
+    <string name="coord_wa_shared">WhatsApp shared</string>
+    <string name="coord_wa_pending">Not shared yet</string>
+    <string name="coord_lock_cd">Lock coordinator view</string>
+    <string name="coord_settings_cd">Organization settings</string>
+
+    <!-- Detail Sheet -->
+    <string name="detail_mark_reviewed">Mark Reviewed</string>
+    <string name="detail_mark_added">Mark Added to Group</string>
+    <string name="detail_mark_pending">Move to Pending</string>
+    <string name="detail_message_whatsapp">Message on WhatsApp</string>
+    <string name="detail_copy_phone">Copy phone</string>
+    <string name="detail_copied_toast">Phone number copied</string>
+    <string name="detail_delete">Delete submission</string>
+    <string name="detail_delete_title">Remove %1$s?</string>
+    <string name="detail_delete_message">This permanently deletes this volunteer submission from your dashboard.</string>
+    <string name="detail_cancel">Cancel</string>
+    <string name="detail_confirm_delete">Delete</string>
+
+    <!-- Settings Sheet -->
+    <string name="settings_title">Organization Settings</string>
+    <string name="settings_org_name">Organization name</string>
+    <string name="settings_org_placeholder">e.g. Oakside Community Garden</string>
+    <string name="settings_wa_number">Coordinator WhatsApp number</string>
+    <string name="settings_wa_placeholder">+1 555 890 1234</string>
+    <string name="settings_wa_helper">Used when volunteers tap Share to WhatsApp after submitting</string>
+    <string name="settings_group_name">WhatsApp group name</string>
+    <string name="settings_group_placeholder">e.g. Oakside Volunteers</string>
+    <string name="settings_save">Save settings</string>
+    <string name="settings_saved_toast">Organization settings saved</string>
+    <string name="settings_change_pin">Change coordinator PIN</string>
+    <string name="settings_lock_kiosk">Lock coordinator view</string>
+    <string name="settings_sign_out">Sign out organization account</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+
+    <!-- Status Badges -->
+    <string name="status_pending">Pending</string>
+    <string name="status_reviewed">Reviewed</string>
+    <string name="status_added">Added to Group</string>
+
+    <!-- General -->
+    <string name="retry">Retry</string>
+    <string name="close">Close</string>
+    <string name="cd_hero_illustration">Community volunteers tending a sunlit botanical garden</string>
+    <string name="cd_empty_illustration">Terracotta pot with a seedling beside a clipboard</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_backspace">Backspace</string>
+    <string name="whatsapp_launch_error">Could not open a messaging app on this device.</string>
+    <string name="whatsapp_copied_fallback">Details copied to clipboard</string>
+</resources>

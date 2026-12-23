@@ -1,0 +1,6 @@
+{
+  "name": "GreenHands",
+  "description": "Community volunteer signup kiosk and PIN-protected coordinator dashboard with WhatsApp detail sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

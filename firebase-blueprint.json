@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "OrganizationProfile": {
+      "title": "OrganizationProfile",
+      "description": "Configuration profile for the volunteer organization kiosk and WhatsApp handoff settings.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the organization coordinator account."
+        },
+        "orgName": {
+          "type": "string",
+          "description": "Display name of the community organization."
+        },
+        "coordinatorWhatsApp": {
+          "type": "string",
+          "description": "Optional WhatsApp phone number for receiving volunteer signup details."
+        },
+        "whatsappGroupName": {
+          "type": "string",
+          "description": "Optional friendly name of the WhatsApp volunteer group."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() when profile is created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on each update."
+        }
+      },
+      "required": ["ownerUid", "orgName", "createdAt", "updatedAt"]
+    },
+    "VolunteerSubmission": {
+      "title": "VolunteerSubmission",
+      "description": "Volunteer signup submission collected via the kiosk form.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the organization owning this submission."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Volunteer's first name only."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Volunteer's contact / WhatsApp phone number."
+        },
+        "availabilityDays": {
+          "type": "array",
+          "description": "Selected weekday chips (Mon-Sun), max 7 items."
+        },
+        "availabilityTimes": {
+          "type": "array",
+          "description": "Selected time slot chips (Morning, Afternoon, Evening), max 3 items."
+        },
+        "skills": {
+          "type": "array",
+          "description": "Optional selected skill tags, max 12 items."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional note from the volunteer, max 500 chars."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "REVIEWED", "ADDED_TO_GROUP"],
+          "description": "Coordinator onboarding workflow status."
+        },
+        "whatsappShared": {
+          "type": "boolean",
+          "description": "Whether the volunteer's formatted details have been shared to WhatsApp."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on submission."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "firstName",
+        "phoneNumber",
+        "availabilityDays",
+        "availabilityTimes",
+        "skills",
+        "status",
+        "whatsappShared",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/organizations/{ownerUid}": {
+      "schema": { "$ref": "#/entities/OrganizationProfile" },
+      "description": "Organization configuration document owned by the signed-in coordinator account."
+    },
+    "/organizations/{ownerUid}/volunteers/{volunteerId}": {
+      "schema": { "$ref": "#/entities/VolunteerSubmission" },
+      "description": "Subcollection of volunteer signup submissions scoped strictly to ownerUid."
+    }
+  }
+}
